@@ -1,0 +1,14 @@
+{
+  "name": "clean-continue",
+  "owner": {
+    "name": "Bill Nishanian"
+  },
+  "description": "A Claude Code command that beats the long-session context wall: distill the session into a clean brief and relaunch it in a fresh, remote-controllable session.",
+  "plugins": [
+    {
+      "name": "clean-continue",
+      "source": "./plugins/clean-continue",
+      "description": "Distill the current session into a self-contained continuation brief and launch a fresh, remote-controllable Claude Code session seeded with it."
+    }
+  ]
+}
