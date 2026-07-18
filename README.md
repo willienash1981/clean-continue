@@ -20,11 +20,14 @@ And because the new session launches with Remote Control enabled, you get a tapp
 
 ## What it does, step by step
 
-1. **Distills** the current session into a self-contained brief (saved to `~/.claude/continuations/<project>-<timestamp>.md`).
-2. **Launches** a fresh Claude Code session in a detached `tmux` session — no GUI terminal, no OS automation permissions required.
-3. **Enables Remote Control** (`/remote-control`) in the new session and prints a `https://claude.ai/code/session_…` URL you can open anywhere.
-4. **Seeds** the new session with a task: read the brief, independently re-verify current state, then continue from the "First move" — without redoing finished work.
-5. **Hands off** and stops. The old session stays intact until you choose to close it.
+1. **Inventories background work first.** Archiving the old session kills its subagents, background tasks, and monitors — so before anything else, the command harvests what's about to finish, stops what's no longer needed, and documents anything the new session must re-launch (in a "Running work — assume DEAD on archive" brief section).
+2. **Distills** the current session into a self-contained brief (saved to `~/.claude/continuations/<project>-<timestamp>.md`), including any decisions you gave verbatim so the next session never re-asks them.
+3. **Launches** a fresh Claude Code session in a detached `tmux` session — no GUI terminal, no OS automation permissions required.
+4. **Names the new session** with an incrementing lineage name (`api-16` → `api-17`) via `/rename`, so you can tell your sessions apart in the claude.ai/code list without opening them. Its first output line is an identity tag (`[api-17] auth refactor + test cleanup`) as a belt-and-suspenders fallback.
+5. **Enables Remote Control** (`/remote-control`) in the new session and prints a `https://claude.ai/code/session_…` URL you can open anywhere.
+6. **Seeds** the new session with a task: read the brief, independently re-verify current state (git may have moved past the brief — sibling sessions happen), then continue from the "First move" — without redoing finished work.
+7. **Sweeps for late info.** Messages you sent along with (or right after) `/clean-continue` are re-scanned and relayed into the new session — appended to the brief as a dated ADDENDUM *and* injected directly. The old session keeps relaying anything further you send until you archive it.
+8. **Hands off** and stops. The old session stays intact until you choose to archive it.
 
 ---
 
