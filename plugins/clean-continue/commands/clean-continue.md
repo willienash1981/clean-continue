@@ -63,10 +63,11 @@ for f in glob.glob(os.path.expanduser("~/.claude/sessions/*.json")):
         print(d.get("name", "")); break
 PY
 ```
-2. **Derive the new name `<track>-<n>`:**
-   - If this session's name is already a lineage name — a short meaningful track word + number (`api-16`, `docs-3`) where the track is NOT just the repo/directory slug — keep the track, use the next number.
-   - Otherwise (random auto-name), derive the track yourself: **one lowercase word (two max, hyphenated) naming the workstream** — `api`, `ui`, `infra`, `docs`. Prefer whatever the user already calls this track in conversation. Then scan all `~/.claude/sessions/*.json` names for `^<track>-(\d+)$` and use max+1 (1 if none).
-   - Record the chosen name in the brief's **Session lineage** section (you wrote a placeholder in step 1 — fill in the real name now if it changed).
+2. **Derive the new name `<track>-<n>`. The PRIMARY rule is: take the predecessor's name and add one.** The track word is NEVER hardcoded or picked from a menu — whatever the predecessor is called, keep it verbatim: `elephant-22` → `elephant-23`, `main-18` → `main-19`. Predecessor's name, in order of authority:
+   1. **The stored session name**, if it's a lineage name (short track word + number where the track is NOT just the repo/directory slug) → increment it.
+   2. **What the user has CALLED this session in conversation** ("the API session", "API 16"), even when the stored name is a random auto-name → lowercase it and increment ("API 16" → `api-17`). Check the conversation for this BEFORE falling through — a session the user knows by name must not spawn a `-1` successor.
+   3. **Only if neither exists** (random stored name AND the user never named it): start a NEW lineage — derive one lowercase word (two max, hyphenated) for the workstream, scan all `~/.claude/sessions/*.json` names for `^<track>-(\d+)$`, use max+1. A brand-new track correctly starts at 1.
+   Never reset an existing lineage back to 1. Record the chosen name in the brief's **Session lineage** section (you wrote a placeholder in step 1 — fill in the real name now if it changed).
 
 ### 3b. Launch, name, and seed
 ```bash
